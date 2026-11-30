@@ -1,0 +1,8 @@
+#!/bin/sh
+# Lo que antes corría la CI de GitHub: lint, typecheck y tests antes de cada push.
+# El build no hace falta aquí, lo corre Vercel en cada deploy.
+#
+# Se activa con:  git config core.hooksPath .githooks
+# Para saltarlo:  git push --no-verify
+
+npm run check
