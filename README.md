@@ -287,8 +287,17 @@ Dos cosas que conviene no romper y que los tests fijan:
   las notas se pintan con `dangerouslySetInnerHTML`. Hoy lo impide Zod, que
   descarta las claves que no declara; hay un test que avisa si eso cambia.
 
-La CI (`.github/workflows/ci.yml`) corre lint, typecheck, tests y build en cada
-push a `main` y en cada pull request.
+Antes esto lo corría una CI en GitHub Actions; ahora el build lo hace Vercel en
+cada deploy (y con él la validación del catálogo y el typecheck), así que lo
+único que faltaba era lint y tests. De eso se encarga un hook local de git,
+`.githooks/pre-push`, que corre `npm run check` y cancela el push si algo
+falla. Hay que activarlo una vez por clon:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Para saltárselo puntualmente, `git push --no-verify`.
 
 ## Seguridad
 
