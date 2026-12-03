@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Actualiza solamente la VNet de Test Failover. Azure Cloud Shell / Bash.
-set -Eeuo pipefail
-umask 077
+set -uo pipefail
 
 SUBSCRIPTION_ID="<subscriptionId>"
 VAULT_NAME="<vaultName>"
