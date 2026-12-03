@@ -7,8 +7,8 @@ set -uo pipefail
 # ---------------------------------------------------------------------------
 SUBSCRIPTION_ID="<subscriptionId>"  # ID o nombre de la suscripción de trabajo
 PALABRA_CLAVE="<palabraClave>"      # Texto que debe contener el nombre (ej. snapdm)
-RESOURCE_GROUP=""                   # OPCIONAL: vacío = toda la suscripción
-DRY_RUN="false"                     # "true" = solo lista, no elimina
+RESOURCE_GROUP="<resourceGroup>"    # OPCIONAL: vacío = toda la suscripción
+DRY_RUN="<dryRun>"                  # "true" = solo lista, no elimina
 
 # ---------------------------------------------------------------------------
 # SUSCRIPCIÓN DE TRABAJO
@@ -30,7 +30,7 @@ QUERY="[?contains(to_string(to_lower(name)), '${KEY}')]"
 echo "--------------------------------------------------"
 echo "Suscripción : $SUBSCRIPTION_ID"
 echo "Palabra     : $PALABRA_CLAVE"
-echo "Resource grp: ${RESOURCE_GROUP:-<todos>}"
+echo "Resource grp: ${RESOURCE_GROUP:-todos}
 echo "--------------------------------------------------"
 
 mapfile -t IDS < <(az snapshot list "${RG_ARG[@]}" --query "${QUERY}.id" -o tsv | tr -d '\r')
