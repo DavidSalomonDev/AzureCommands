@@ -162,7 +162,34 @@ done < "$RUN_DIR/selected-ids.txt"
 jq -s '.' "$RUN_DIR/summary.jsonl" > "$RUN_DIR/summary.json"
 jq -r '(["Instancia","Antigua Test Network ID","Nueva Test Network ID","Red propuesta ID","Estado","Detalle"]|@csv),(.[]|[.instance,.oldTestNetworkId,.newTestNetworkId,.proposedTestNetworkId,.status,.detail]|@csv)' "$RUN_DIR/summary.json" > "$RUN_DIR/summary.csv"
 echo; echo 'RESUMEN: en simulacion, la red nueva es la real sin modificar; propuesta en columna separada.'
-jq -r 'def label: if .=="" then "Sin configurar/desconocida" else split("/")[-1] end; (["Instancia","Antigua Test Network","Nueva Test Network","Red propuesta","Estado"]|@tsv),(.[]|[.instance,(.oldTestNetworkId|label),(.newTestNetworkId|label),(.proposedTestNetworkId|label),.status]|@tsv)' "$RUN_DIR/summary.json" > "$RUN_DIR/summary.tsv"
+jq -r '
+  def network_name:
+    if . == "" then
+      "Sin configurar/desconocida"
+    else
+      split("/")[-1]
+    end;
+
+  (
+    [
+      "Instancia",
+      "Antigua Test Network",
+      "Nueva Test Network",
+      "Red propuesta",
+      "Estado"
+    ] | @tsv
+  ),
+  (
+    .[] |
+    [
+      .instance,
+      (.oldTestNetworkId | network_name),
+      (.newTestNetworkId | network_name),
+      (.proposedTestNetworkId | network_name),
+      .status
+    ] | @tsv
+  )
+' "$RUN_DIR/summary.json" > "$RUN_DIR/summary.tsv"
 if command -v column >/dev/null; then column -t -s $'\t' "$RUN_DIR/summary.tsv"; else cat "$RUN_DIR/summary.tsv"; fi
 echo "Evidencias y resumen CSV: $RUN_DIR"
 echo 'VERIFICADO confirma configuracion leida, no exito de jobs, salud de replicacion ni resultado de un Test Failover.'
