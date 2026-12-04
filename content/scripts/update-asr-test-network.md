@@ -66,7 +66,7 @@ parameters:
     description: "Tiempo entre lecturas de comprobación."
     type: number
     required: true
-    default: "20"
+    default: "60"
   - name: timeoutMinutes
     label: "Tiempo máximo por instancia (minutos)"
     description: "Timeout de verificación; no cancela operaciones ya aceptadas por Azure."
@@ -181,8 +181,8 @@ comandos de reversión masiva para evitar ejecutarlos por accidente.
 
 ## Documentación oficial
 
-- API de actualización: https://learn.microsoft.com/en-us/rest/api/site-recovery/replication-protected-items/update?view=rest-site-recovery-2025-08-01
-- Prueba de recuperación y red aislada: https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-test-failover-to-azure
+- API de actualización: <https://learn.microsoft.com/en-us/rest/api/site-recovery/replication-protected-items/update?view=rest-site-recovery-2025-08-01>
+- Prueba de recuperación y red aislada: <https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-test-failover-to-azure>
 
 ## Validación realizada
 
