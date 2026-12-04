@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Actualiza solamente la VNet de Test Failover. Azure Cloud Shell / Bash.
+# Ejecutar en subshell para que pegar el contenido no cierre ni altere la shell interactiva.
+(
 set -uo pipefail
 
 SUBSCRIPTION_ID="<subscriptionId>"
@@ -161,3 +163,4 @@ if command -v column >/dev/null; then column -t -s $'\t' "$RUN_DIR/summary.tsv";
 echo "Evidencias y resumen CSV: $RUN_DIR"
 echo 'VERIFICADO confirma configuracion leida, no salud de replicacion ni resultado de un Test Failover.'
 if jq -e 'any(.[]; .status != "VERIFICADO" and .status != "SIN_CAMBIO" and .status != "SIMULACION")' "$RUN_DIR/summary.json" >/dev/null; then exit 2; fi
+)
